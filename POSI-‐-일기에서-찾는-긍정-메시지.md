@@ -69,7 +69,12 @@
 ### 아키텍처
 <img src="https://github.com/user-attachments/assets/22e97530-efec-4197-b540-d64220c19a1c" width="100%">
 
-### 기능 구현
+### ✅ 구현 기능
+
+**1. AI 일기 분석 API (비동기 기반 병렬 처리)**  
+- Spring Webflux 기반 비동기 처리로 API 호출로 인한 IO blocking 최소화  
+- OpenAI Embedding API로 일기 키워드 벡터 추출 및 중복 키워드 제거 
+
 ```mermaid
 sequenceDiagram
     participant User as 사용자
@@ -103,3 +108,15 @@ sequenceDiagram
         end
     end
 ```
+
+---
+
+**2. 사용량 제한 기능 (24시간 20회)**  
+- DynamoDB에 사용자별 사용 이력 저장  
+- 요청 시 사용량 체크 → 초과 시 400 에러 응답  
+---
+
+**3. AI 프롬프트 엔지니어링**  
+- Few-shot 프롬프트 사용으로 일관된 분석 결과 유지:  
+  - 감정 분류, 핵심 주제 도출, 사용자 맞춤 긍정 피드백
+---
