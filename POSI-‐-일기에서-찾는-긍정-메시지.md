@@ -67,5 +67,4 @@
 
 ---
 ### 아키텍처
-<img src="https://github.com/user-attachments/assets/43313beb-7c1c-43d1-8d39-e1137d8e9808" width="100%">
-
+<img src="https://github.com/user-attachments/assets/22e97530-efec-4197-b540-d64220c19a1c" width="100%">
