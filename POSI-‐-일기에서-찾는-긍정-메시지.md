@@ -67,5 +67,5 @@
 
 ---
 ### 아키텍처
-![Posi Diary drawio](https://github.com/user-attachments/assets/43313beb-7c1c-43d1-8d39-e1137d8e9808)
+<img src="https://github.com/user-attachments/assets/43313beb-7c1c-43d1-8d39-e1137d8e9808" width="100%">
 
