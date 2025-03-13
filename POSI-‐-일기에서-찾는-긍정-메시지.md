@@ -101,6 +101,8 @@ sequenceDiagram
 
 - **현재 버전** : `v1.0.0`
 
+---
+
 ### 📄 **탐구 및 개선**
 🚧 [[성능 테스트 및 개선 과정]] <br>
 🚧 [[Reator(netty), CompletableFuture 탐구]] <br>
