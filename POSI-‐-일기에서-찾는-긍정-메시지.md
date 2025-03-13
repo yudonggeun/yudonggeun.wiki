@@ -1,5 +1,5 @@
 # 🤖 **POSI ‐ 일기에서 찾는 긍정 메시지**
-🔗 [심사중..](#)
+🔗 [App store 바로가기](https://apps.apple.com/kr/app/posi-%EC%9D%BC%EA%B8%B0%EC%97%90%EC%84%9C-%EC%B0%BE%EB%8A%94-%EA%B8%8D%EC%A0%95-%EB%A9%94%EC%8B%9C%EC%A7%80/id6743114408)
 > **"AI가 분석하는 긍정 메시지와 요약으로 매일 성장하는 나의 이야기"**
 
 ### 📖 **소개**
