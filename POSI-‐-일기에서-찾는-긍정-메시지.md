@@ -68,3 +68,38 @@
 ---
 ### 아키텍처
 <img src="https://github.com/user-attachments/assets/22e97530-efec-4197-b540-d64220c19a1c" width="100%">
+
+### 기능 구현
+```mermaid
+sequenceDiagram
+    participant User as 사용자
+    participant API as 일기 분석 API 서버
+    participant DB as DynamoDB
+    participant OpenAI as OpenAI API
+    participant Pinecone as Pinecone VectorDB
+
+    User->>API: 일기 분석 요청
+    API->>DB: 사용자 사용량 조회
+    DB-->>API: 사용량 데이터 반환
+    alt Error : 사용량 초과
+        API-->>User: BadRequeset 에러 : 사용량 초과
+    else Error : 미등록 유저
+        API-->>User: NotFound 에러 : 미등록 유저
+    else 사용 가능
+        API->>DB: 사용량 1 증가 (갱신)
+        API->>DB: 기존 분석 결과 조회
+        DB-->>API: 결과 응답
+        alt 분석 결과 존재
+            API-->>User: 기존 분석 결과 반환
+        else 분석 결과 없음
+            API->>OpenAI: 일기 분석 요청 (긍정적 피드백 포함)
+            OpenAI-->>API: 분석 결과 반환
+            API->>OpenAI: 키워드 추출 (Embedding API 호출)
+            OpenAI-->>API: 키워드 벡터 반환
+            API->>Pinecone: 중복 키워드 검색
+            Pinecone-->>API: 중복 여부 반환
+            API->>DB: 분석 결과 저장
+            API-->>User: 새 분석 결과 반환
+        end
+    end
+```
