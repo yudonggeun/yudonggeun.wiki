@@ -9,17 +9,6 @@
 
 ---
 
-### 🛠️ **사용 기술**
-
-| 영역             | 사용 기술                                              |
-|----------------|-----------------------------------------------------|
-| **UI/UX**      | `SwiftUI`, `Swift`                                    |
-| **Backend**    | `Java`, `Spring WebFlux`, `OpenAI API`                 |
-| **Database**   | `AWS DynamoDB`, `Pinecone (SaaS)`                     |
-| **Infrastructure** | `AWS (EC2, ALB, Code deploy)`                               |
----
-
-
 ### 🌅 **미리보기**
 
 <div align="center">
@@ -33,6 +22,16 @@
 </table>
 </div>
 
+---
+
+### 🛠️ **사용 기술**
+
+| 영역             | 사용 기술                                              |
+|----------------|-----------------------------------------------------|
+| **UI/UX**      | `SwiftUI`, `Swift`                                    |
+| **Backend**    | `Java`, `Spring WebFlux`, `OpenAI API`                 |
+| **Database**   | `AWS DynamoDB`, `Pinecone (SaaS)`                     |
+| **Infrastructure** | `AWS (EC2, ALB, Code deploy)`                               |
 ---
 
 ### ⏰ **개발 타임라인**
