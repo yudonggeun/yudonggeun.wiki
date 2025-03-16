@@ -1,5 +1,10 @@
 # 📚 프로젝트 목차
 
+## 📖  [POSI ‐ 일기에서 찾는 긍정 메시지](https://github.com/yudonggeun/yudonggeun/wiki/POSI-%E2%80%90-%EC%9D%BC%EA%B8%B0%EC%97%90%EC%84%9C-%EC%B0%BE%EB%8A%94-%EA%B8%8D%EC%A0%95-%EB%A9%94%EC%8B%9C%EC%A7%80#-posi--%EC%9D%BC%EA%B8%B0%EC%97%90%EC%84%9C-%EC%B0%BE%EB%8A%94-%EA%B8%8D%EC%A0%95-%EB%A9%94%EC%8B%9C%EC%A7%80)
+- **1. 기술 스택**
+- **2. 아키텍처**
+- **3. 구현 기능**
+
 ## 🎯 [[럭키비키 경매 프로젝트]]  
 - **1. 기술 스택**  
 - **2. 아키텍처**  
