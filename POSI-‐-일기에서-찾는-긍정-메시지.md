@@ -9,6 +9,17 @@
 
 ---
 
+### 🛠️ **사용 기술**
+
+| 영역             | 사용 기술                                              |
+|----------------|-----------------------------------------------------|
+| **UI/UX**      | `SwiftUI`, `Swift`                                    |
+| **Backend**    | `Java`, `Spring WebFlux`, `OpenAI API`                 |
+| **Database**   | `AWS DynamoDB`, `Pinecone (SaaS)`                     |
+| **Infrastructure** | `AWS (EC2, ALB, Code deploy)`                               |
+---
+
+
 ### 🌅 **미리보기**
 
 <div align="center">
@@ -33,16 +44,6 @@
 
 ---
 
-### 🛠️ **사용 기술**
-
-| 영역             | 사용 기술                                              |
-|----------------|-----------------------------------------------------|
-| **UI/UX**      | `SwiftUI`, `Swift`                                    |
-| **Backend**    | `Java`, `Spring WebFlux`, `OpenAI API`                 |
-| **Database**   | `AWS DynamoDB`, `Pinecone (SaaS)`                     |
-| **Infrastructure** | `AWS (EC2, ALB, Code deploy)`                               |
-
----
 ### 🏛️ 아키텍처
 <img src="https://github.com/user-attachments/assets/22e97530-efec-4197-b540-d64220c19a1c" width="100%">
 
