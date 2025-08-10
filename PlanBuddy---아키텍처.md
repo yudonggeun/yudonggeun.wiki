@@ -61,52 +61,123 @@
 
 ---
 
-## 2. Firestore 컬렉션 구조 예시
+
+---
+
+## 1. 순차 동기화 타임라인
 
 ```
-/users/{userId}
-    ├── metadata
-    │     ├── lastSyncedTimestamp: number
-    │     ├── lastSyncedOrder: number
-    │     └── joinedAt: timestamp
-    │
-    ├── changeLogs/{logId}
-    │     ├── timestamp: number
-    │     ├── order: number
-    │     ├── domain: "timeRecord" | "routine" | "statistic" | "label"
-    │     ├── operation: "create" | "update" | "delete"
-    │     ├── objectId: string
-    │     └── data: map (변경된 필드 또는 전체 객체)
-    │
-    ├── timeRecords/{recordId}
-    │     ├── title: string
-    │     ├── startTime: timestamp
-    │     ├── endTime: timestamp
-    │     ├── labelIds: [string]
-    │     ├── description: string
-    │     └── createdAt: timestamp
-    │
-    ├── routines/{routineId}
-    │     ├── title: string
-    │     ├── subRoutines: [
-    │     │     { title: string, duration: number, labelIds: [string], alarmOn: bool, autoEnd: bool }
-    │     │ ]
-    │     └── createdAt: timestamp
-    │
-    ├── statistics/{statisticId}
-    │     ├── labelId: string
-    │     ├── totalTime: number
-    │     ├── type: "plan" | "record"
-    │     └── date: timestamp
-    │
-    └── labels/{labelId}
-          ├── name: string
-          ├── color: string
-          └── createdAt: timestamp
+[1] 사용자 변경 발생
+ └─> SwiftData에 데이터 저장
+ └─> 변경 로그(changeLog) 생성
+      - timestamp + order
+      - domain, operation, objectId, data
+      - 상태: "pending"
+
+[2] 로그 전송 대기
+ └─> 5초 이내 동일 객체·필드 변경 발생 → 로그 병합
+ └─> 변경 없으면 서버 전송 큐에 추가
+
+[3] 서버 전송 시도
+ └─> 온라인 상태: Firestore changeLogs 업로드
+      - 성공 → 상태: "synced"
+      - 실패 → 상태: "pending", 재시도 큐로 이동
+
+[4] 네트워크 장애 대비
+ └─> 재시도 큐에 있는 로그는 주기적으로 재전송
+      - 재시도 간격: 지수 백오프(1m, 2m, 4m, 8m...)
+      - 앱 재시작 시에도 로컬 저장소에서 재시도 큐 로드
+ └─> N회 이상 실패 시 로컬 알림 or 백그라운드 재동기화 요청
+
+[5] 다른 기기에서 동기화
+ └─> Firestore changeLogs 구독 or 주기적 Pull
+ └─> lastSyncedTimestamp + lastSyncedOrder 이후 로그 Fetch
+ └─> 순서대로 SwiftData 반영
+ └─> 동기화 완료 후 metadata 갱신
+
+[6] 전체 동기화 조건
+ └─> 3개월 이상 미접속 or 데이터 불일치 감지
+ └─> timeRecords, routines, statistics, labels 도메인별 전체 fetch
+      - 1개월 단위 배치
+      - 각 배치 완료 시 체크포인트 저장
+ └─> 모든 데이터 수집 후 metadata 갱신
+
+[7] 충돌 처리
+ └─> 같은 객체·필드에 대해
+      - timestamp + order 최신 값 우선
+      - 필요 시 conflictResolutionHandler에서 맞춤 로직 실행
 ```
 
-**설명**
+---
 
-* **changeLogs**: 모든 증분 동기화의 핵심. 순차적으로 쌓이며, 각 기기는 마지막 동기화 위치 이후의 로그를 가져감.
-* **timeRecords / routines / statistics / labels**: 전체 동기화 시 사용. 실제 데이터 백업 저장소.
-* **metadata**: 동기화 상태 관리. `lastSyncedTimestamp`와 `lastSyncedOrder`로 위치 기록.
+## 2. 시각 다이어그램 (텍스트 플로우)
+
+```
+ ┌─────────────┐
+ │   변경 발생  │
+ └───────┬─────┘
+         ▼
+ ┌───────────────────┐
+ │ SwiftData 저장     │
+ │ 변경 로그 생성      │
+ └───────┬───────────┘
+         ▼
+ ┌─────────────────────┐
+ │ 로그 병합(5초 대기)  │
+ └───────┬─────────────┘
+         ▼
+ ┌─────────────────────┐
+ │ 서버 전송 큐 등록    │
+ └───────┬─────────────┘
+    온라인│      │오프라인
+         ▼        ▼
+ ┌────────────┐  ┌────────────────┐
+ │ Firestore  │  │ 재시도 큐 저장 │
+ │ changeLogs │  └───────┬────────┘
+ └───────┬────┘          │
+         ▼                ▼
+ ┌───────────────────────────────┐
+ │ 다른 기기: 로그 Fetch + 반영   │
+ └───────────────────────────────┘
+         ▼
+ ┌───────────────────────────────┐
+ │ lastSyncedTimestamp + order   │
+ │ metadata 갱신                  │
+ └───────────────────────────────┘
+```
+
+---
+
+## 3. 재처리 시나리오 예시
+
+**네트워크 장애**
+
+* `pendingLogs` 컬렉션(로컬 SwiftData)에서 상태 `"pending"`인 로그 목록 유지.
+* 앱 실행 시 또는 주기적 타이머로 재전송 시도.
+* 3회 연속 실패 시, `fullResyncRequired = true` 플래그 설정.
+
+**다중 기기 충돌**
+
+* 로그의 `timestamp`, `order`로 정렬.
+* 충돌 발생 시:
+
+  * **동일 필드**: 최신 로그 덮어쓰기.
+  * **다른 필드**: 병합 후 저장.
+
+---
+
+## 4. Firestore 연동 시 고려사항
+
+* changeLogs 컬렉션은 `timestamp`, `order` 필드로 복합 인덱스 생성.
+* 전체 동기화용 도메인 컬렉션은 `createdAt` 또는 `updatedAt` 필드로 배치 쿼리.
+* 읽기 비용 절감을 위해 changeLogs 보관 주기(예: 90일) 이후 purge.
+
+---
+
+제가 원하면 이걸 기반으로 \*\*"앱-서버 간 동기화 명세서"\*\*로 묶어서
+
+* Firestore 보안 규칙 예시
+* changeLogs 인덱스 설계
+* Swift 코드 예시(로그 생성·압축·전송·수신)
+  까지 만들어 드릴 수 있습니다.
+  그렇게 하면 개발팀이 바로 구현에 착수할 수 있는 수준이 됩니다.
