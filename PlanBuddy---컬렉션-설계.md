@@ -38,6 +38,6 @@
 
 **설명**
 
-* **changeLogs**: 모든 증분 동기화의 핵심. 순차적으로 쌓이며, 각 기기는 마지막 동기화 위치 이후의 로그를 가져감. 90일이후 TTL 정책으로 삭제
+* **changeLogs**: 모든 증분 동기화의 핵심. 순차적으로 쌓이며, 각 기기는 마지막 동기화 위치 이후의 로그를 가져감. 90일 이후 TTL 정책으로 삭제
 * **timeRecords / routines / labels**: 전체 동기화 시 사용. 실제 데이터 백업 저장소.
 * 동기화 상태 관리. `lastSyncedTimestamp`와 `lastSyncedOrder`로 동기화 상태 기록.
