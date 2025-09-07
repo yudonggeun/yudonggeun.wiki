@@ -84,46 +84,11 @@
 
 ---
 
-## 4. 동기화 논리 흐름도 (간략)
+## 4. 동기화 과정 시각화
 
-```
-[변경 발생] 
-    ↓
-[로컬 변경 로그 기록]
-    ↓ (5초 지연/변경 감시)
-[로그 압축]
-    ↓
-[서버(Firestore) 업로드]
-    ↓
-[다른 기기에서 서버 변경 감지]
-    ↓
-[마지막 동기화 위치 이후 로그 Fetch]
-    ↓
-[로컬 데이터 반영]
-    ↓
-[동기화 위치 갱신]
-```
+<img alt="image" style="max-height:500px;width:100%; height:auto; display:block;" src="https://github.com/user-attachments/assets/f9aa2797-ec6b-4d0a-b709-e9867a4d9b1e" />
+<img style="width:100%; height:auto; display:block;" alt="변경 로그 다운로드 시나리오" src="https://github.com/user-attachments/assets/7a04679b-c81f-4e51-985a-62fc8c9ba45b" />
+<img height="500" style="width:100%; height:auto; display:block;" alt="스냅샷 동기화 상태 정보 갱신" src="https://github.com/user-attachments/assets/5e742d76-9b2e-442b-b7e4-b77f500af101" />
+<img style="width:100%; height:auto; display:block;"" alt="스냅샷 동기화 절차" src="https://github.com/user-attachments/assets/215ea8ac-4cb2-4f06-bdeb-adc41b096573" />
 
 ---
-
-## 5. 장애 및 재처리 대비
-
-1. **네트워크 장애**
-
-   * Firestore 업로드 실패 시 로컬 큐에 보관, 재시도(지수 백오프).
-   * 수신 실패 시 마지막 동기화 위치 유지 후 재시도.
-
-2. **다중 기기 충돌**
-
-   * 타임스탬프 + order로 절대 순서 보장.
-   * 동일 객체·동일 필드 충돌 시 **최신 로그 우선**.
-
-3. **재처리 로직**
-
-   * 동기화 과정 중 실패 시 해당 배치(1개월 or N건) 재실행.
-   * 모든 동기화 상태는 체크포인트 기반으로 이어서 재시도.
-
-4. **데이터 불일치**
-
-   * 서버 데이터와 로컬 데이터 비교 API 제공.
-   * 필요 시 수동 전체 동기화 기능 제공(사용자 요청 시).
