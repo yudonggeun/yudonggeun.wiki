@@ -1,8 +1,8 @@
 ## 1. 기술 스택
+- Swift, Javascript
+- SwiftUI, UIKit, Firebase (Auth, Functions, firestore)
 
-## 2. 아키텍처
-
-## 3. 기능 소개
+## 2. 기능 소개
 <div align="center">
 <table>
   <tr>
@@ -19,15 +19,10 @@
 <img width="165" height="358.5" alt="screen3" src="https://github.com/user-attachments/assets/1e72a4f1-3e57-412a-9e8e-66485ff1b857" />
 </td>
   </tr>
-
-
-
-
-
 </table>
 </div>
 
-## 4. 개선 및 문제 해결
+## 3. 개선 및 문제 해결
 
 ### 문제: iOS 로컬 알람 제한
 
