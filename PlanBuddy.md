@@ -3,6 +3,29 @@
 ## 2. 아키텍처
 
 ## 3. 기능 소개
+<div align="center">
+<table>
+  <tr>
+    <td>
+<img width="165" height="358.5" alt="intro" src="https://github.com/user-attachments/assets/cfef0ffe-c4c0-4010-99ec-c73027f9bd4a" />
+</td>
+    <td>
+<img width="165" height="358.5" alt="screen1" src="https://github.com/user-attachments/assets/1e28c3b7-9afb-4a81-9dd7-32927095aca4" />
+</td>
+    <td>
+<img width="165" height="358.5" alt="screen2" src="https://github.com/user-attachments/assets/38bb0276-e8cf-4555-97e4-fe30e0203223" />
+</td>
+    <td>
+<img width="165" height="358.5" alt="screen3" src="https://github.com/user-attachments/assets/1e72a4f1-3e57-412a-9e8e-66485ff1b857" />
+</td>
+  </tr>
+
+
+
+
+
+</table>
+</div>
 
 ## 4. 개선 및 문제 해결
 
