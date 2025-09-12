@@ -3,6 +3,8 @@
 - SwiftUI, UIKit, Firebase (Auth, Functions, firestore)
 
 ## 2. 기능 소개
+
+[Download link](https://apps.apple.com/kr/app/planbuddy-%EA%B3%84%ED%9A%8D-%EC%8B%9C%EA%B0%84-%EA%B8%B0%EB%A1%9D-%EB%A3%A8%ED%8B%B4/id6748593892)
 <div align="center">
 <table>
   <tr>
